@@ -1,7 +1,13 @@
+```bash
+brew install lima qemu podman
+```
+
 ```
 $ podman --version
 podman version 4.0.3
+```
 
+```bash
 podman machine init
 Downloading VM image: fedora-coreos-35.20220305.dev.0-qemu.x86_64.qcow2.xz: done  
 Extracting compressed file
@@ -13,7 +19,7 @@ To start your machine run:
 
 ```
 
-```
+```bash
 podman machine start
 Starting machine "podman-machine-default"
 INFO[0000] waiting for clients...                       
@@ -44,7 +50,7 @@ following command in your terminal session:
 Machine "podman-machine-default" started successfully
 ```
 
-```
+```bash
 sudo /usr/local/Cellar/podman/4.0.3/bin/podman-mac-helper install
 podman machine stop; podman machine start
 
@@ -69,7 +75,7 @@ Machine "podman-machine-default" started successfully
 
 ```
 
-```
+```bash
 podman info
 host:
   arch: amd64
@@ -188,8 +194,10 @@ version:
   Version: 4.0.2
 ```
 
-ssh
-```
+ssh pod
+-----
+
+```bash
 $ podman machine ssh
 Connecting to vm podman-machine-default. To close connection, use `~.` or `exit`
 Warning: Permanently added '[localhost]:57628' (ED25519) to the list of known hosts.
@@ -203,7 +211,18 @@ Discuss: https://discussion.fedoraproject.org/tag/coreos
 
 Podman compose
 --
-```
+
+```bash
 pip3 install podman-compose
+podman-compose up
 ```
+
+
+references
+----------
+
+- https://matt-rickard.com/docker-desktop-alternatives/
+- https://www.maat.com.br/2021/10/11/using-podman-as-a-replacement-for-docker-desktop-on-macos/
+- https://github.com/containers/podman/blob/main/docs/tutorials/podman_tutorial.md
+- https://github.com/containers/podman-compose
 
