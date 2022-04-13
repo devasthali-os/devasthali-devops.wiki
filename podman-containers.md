@@ -7,6 +7,9 @@ $ podman --version
 podman version 4.0.3
 ```
 
+setup QEMU
+---
+
 ```bash
 podman machine init
 Downloading VM image: fedora-coreos-35.20220305.dev.0-qemu.x86_64.qcow2.xz: done  
@@ -73,6 +76,20 @@ Docker API clients default to this address. You do not need to set DOCKER_HOST.
 
 Machine "podman-machine-default" started successfully
 
+```
+
+```bash
+$ podman machine list
+NAME                     VM TYPE     CREATED       LAST UP            CPUS        MEMORY      DISK SIZE
+podman-machine-default*  qemu        22 hours ago  Currently running  1           2.147GB     107.4GB
+
+## remove
+/Users/p/.ssh/podman-machine-default
+/Users/p/.ssh/podman-machine-default.pub
+/Users/p/.config/containers/podman/machine/qemu/podman-machine-default.ign
+/Users/p/.local/share/containers/podman/machine/qemu/podman-machine-default_fedora-coreos-35.20220305.dev.0-qemu.x86_64.qcow2
+/Users/p/.local/share/containers/podman/machine/podman-machine-default/podman.sock
+/Users/p/.config/containers/podman/machine/qemu/podman-machine-default.json
 ```
 
 ```bash
