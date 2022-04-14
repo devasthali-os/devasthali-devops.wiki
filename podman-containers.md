@@ -1,3 +1,6 @@
+install podman and QEMU
+--
+
 ```bash
 brew install lima qemu podman
 ```
