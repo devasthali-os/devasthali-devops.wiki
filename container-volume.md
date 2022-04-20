@@ -15,7 +15,7 @@ services:
     command: start-single-node --insecure
     ports:
       - "26257:26257"
-      - "8081:8080"
+      - "8080:8080"
 ```
 
 ```bash
