@@ -1,3 +1,16 @@
+Podman uses the following types of volumes and bind mounts to persist data.
+- Anonymous volumes: 
+If we restart our container, the data will be visible, but not after we remove the container.
+Also, it’s not accessible by other containers.
+
+- [Named volumes](https://docs.docker.com/storage/volumes/): 
+Named volumes can persist data after we restart or remove a container. 
+Also, it’s accessible by other containers.
+
+- [Bind mounts](https://docs.docker.com/storage/bind-mounts/): 
+Named volumes and bind mounts are the same, except the named volumes can be found under 
+a specific host directory, and bind mounts can be any host directory.
+
 podman-compose YAML
 
 ```yaml
