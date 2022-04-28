@@ -17,3 +17,4 @@ INFO[0000] Removing "/Users/prayag/.lima/lima-podman/ga.sock"
 INFO[0000] Removing "/Users/prayag/.lima/lima-podman/ha.sock" 
 INFO[0000] Deleted "podman-lima" ("/Users/prayag/.lima/podman-lima") 
 ```
+
