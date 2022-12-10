@@ -1,4 +1,6 @@
 
+- https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/assembly_setting-container-network-modes_building-running-and-managing-containers
+
 ```bash
 $ podman network ls
 NETWORK ID    NAME                           DRIVER
@@ -9,7 +11,15 @@ d12d8d70c28e  minikube                       bridge
 ```
 
 show exposed ports
+--
+
+- https://docs.docker.com/engine/reference/commandline/network_inspect/
+
 ```bash
 podman inspect --format='{{.Config.ExposedPorts}}' retail-frontend
 map[3000/tcp:{} 3002/tcp:{}]
+
+podman inspect ffeefc3dcd8e | grep tcp
+                    "3000/tcp": {},
+                    "3002/tcp": {}
 ```
