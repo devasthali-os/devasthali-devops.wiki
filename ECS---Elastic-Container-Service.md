@@ -10,6 +10,7 @@ CONTAINER_NAME=???
 export AWS_PROFILE=???
 export AWS_REGION=us-east-1
 
+## https://github.com/aws-containers/amazon-ecs-exec-checker
 bash <( curl -Ls https://raw.githubusercontent.com/aws-containers/amazon-ecs-exec-checker/main/check-ecs-exec.sh ) $CLUSTER_NAME $TASK_ID 
 -------------------------------------------------------------
 Prerequisites for check-ecs-exec.sh v0.7
