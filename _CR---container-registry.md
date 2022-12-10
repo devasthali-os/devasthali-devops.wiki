@@ -20,6 +20,8 @@ podman rmi $ACCOUNT_ID.dkr.ecr.us-east-1.amazonaws.com/$IMAGE:0.0.1-SNAPSHOT
 push
 --
 
+- https://docs.aws.amazon.com/AmazonECR/latest/userguide/docker-push-ecr-image.html
+
 ```bash
 PROFILE=
 ACCOUNT_ID=
