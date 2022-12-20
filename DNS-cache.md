@@ -49,6 +49,9 @@ amazon.com.		232	IN	A	52.94.236.248
 ;; MSG SIZE  rcvd: 87
 ```
 
+- https://www.nslookup.io/domains/amazon.com/dns-records/
+- https://www.whatsmydns.net/#A/amazon.com
+
 DNS Cache clear
 ---
 
