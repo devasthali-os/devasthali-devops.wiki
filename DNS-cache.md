@@ -51,9 +51,12 @@ amazon.com.		232	IN	A	52.94.236.248
 
 - https://www.nslookup.io/domains/amazon.com/dns-records/
 - https://www.whatsmydns.net/#A/amazon.com
+- https://developers.google.com/speed/public-dns/cache
 
 DNS Cache clear
 ---
+
+- https://github.com/boreas320/chrome_hosts_flush_util/blob/master/flush_chrome_sockets.applescript
 
 ```
 ## DNS 404 issues
