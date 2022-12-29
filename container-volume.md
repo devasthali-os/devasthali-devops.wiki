@@ -11,6 +11,12 @@ Also, it’s accessible by other containers.
 Named volumes and bind mounts are the same, except the named volumes can be found under 
 a specific host directory, and bind mounts can be any host directory.
 
+show volumes
+--
+
+```bash
+podman volume ls
+```
 podman-compose YAML
 
 ```yaml
