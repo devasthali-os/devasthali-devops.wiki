@@ -99,6 +99,14 @@ podman-machine-default*  qemu        22 hours ago  Currently running  1         
 /Users/p/.config/containers/podman/machine/qemu/podman-machine-default.json
 ```
 
+Verify host volume mount
+---
+
+```bash
+podman run -v ./prometheus:/opt ubuntu ls /opt/
+lamatola-prometheus.yaml
+```
+
 ```bash
 podman info
 host:
