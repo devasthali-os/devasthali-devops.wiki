@@ -16,9 +16,7 @@ docker.io/cockroachdb/cockroach                                   latest        
 
 
 ```bash
-podman run -d --net=host --name prometheus -p 9090:9090 \ 
-    -v lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus \ 
-    --config.file=/etc/prometheus/prometheus.yml
+podman run -d --net=host --name prometheus -p 9090:9090 -v lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
 
 ```YAML
