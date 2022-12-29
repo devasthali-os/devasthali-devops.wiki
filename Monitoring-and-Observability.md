@@ -1,9 +1,11 @@
+Prometheus
+-------------
 
-```
+```bash
 podman pull prom/prometheus
 ```
 
-```
+```bash
 $ podman image ls
 REPOSITORY                                                        TAG                 IMAGE ID      CREATED       SIZE
 docker.io/library/redis                                           latest              0256c63af7db  8 days ago    121 MB
@@ -14,7 +16,9 @@ docker.io/cockroachdb/cockroach                                   latest        
 
 
 ```bash
-podman run -d --net=host --name prometheus -p 9090:9090 -v lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
+podman run -d --net=host --name prometheus -p 9090:9090 \ 
+    -v lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus \ 
+    --config.file=/etc/prometheus/prometheus.yml
 ```
 
 ```YAML
@@ -45,4 +49,12 @@ scrape_configs:
     scrape_interval: 5s
     static_configs:
     - targets: ['127.0.0.1:8080']
+```
+
+Grafana
+-------
+
+```bash
+podman pull grafana/grafana
+podman run -d --name grafana -p 3000:3000 grafana/grafana
 ```
