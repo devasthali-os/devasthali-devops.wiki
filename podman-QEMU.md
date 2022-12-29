@@ -14,7 +14,10 @@ setup QEMU
 ---
 
 ```bash
-podman machine init
+## 
+## see https://github.com/containers/podman/issues/8016#issuecomment-1075075394 for mounting host space to container
+## -v $HOME:$HOME
+podman machine init -v $HOME:$HOME
 Downloading VM image: fedora-coreos-35.20220305.dev.0-qemu.x86_64.qcow2.xz: done  
 Extracting compressed file
 Image resized.
@@ -31,6 +34,7 @@ Starting machine "podman-machine-default"
 INFO[0000] waiting for clients...                       
 INFO[0000] new connection from  to /var/folders/t0/d_6dzlq541v5tm9217k13wyx81n8sq/T/podman/qemu_podman-machine-default.sock 
 Waiting for VM ...
+Mounting volume... /Users/prayagupa:/Users/prayagupa
 INFO[0018] Socket forward established: /Users/p/.local/share/containers/podman/machine/podman-machine-default/podman.sock to /run/user/1343922999/podman/podman.sock 
 
 This machine is currently configured in rootless mode. If your containers
