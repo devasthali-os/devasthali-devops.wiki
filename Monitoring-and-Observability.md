@@ -2,6 +2,7 @@ Prometheus
 -------------
 
 ```bash
+podman network create grafana-prometheus
 podman pull prom/prometheus
 ```
 
@@ -86,3 +87,7 @@ Articles
 
 - https://www.asserts.ai/blog/monitoring-springboot-applications-with-asserts/
 - https://autsoft.net/defining-custom-metrics-in-a-spring-boot-application-using-micrometer/
+- https://tanzu.vmware.com/developer/guides/spring-prometheus/
+- https://www.tutorialworks.com/spring-boot-prometheus-micrometer/
+- https://tomgregory.com/monitoring-a-spring-boot-application-part-2-prometheus/
+- https://github.com/sonus21/monitoring/blob/master/src/main/java/com/gitbub/sonus21/monitoring/profiler/ControllerProfiler.java
