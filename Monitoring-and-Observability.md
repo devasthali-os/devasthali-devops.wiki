@@ -18,6 +18,10 @@ docker.io/cockroachdb/cockroach                                   latest        
 
 ```bash
 ## --net=host
+## with container network alias
+podman run --rm --name prometheus-container --network grafana-prometheus --network-alias prometheus-container --publish 9090:9090 --volume ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml --detach prom/prometheus
+
+## alternative
 podman run -d --name prometheus -p 9090:9090 -v ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
 
@@ -56,6 +60,10 @@ Grafana
 
 ```bash
 podman pull grafana/grafana
+## run with a network
+podman run --rm --name grafana-container --network grafana-prometheus --network-alias grafana-container --publish 3000:3000 --detach grafana/grafana
+
+## alternative to run default network
 podman run -d --name grafana -p 3000:3000 grafana/grafana
 ```
 
@@ -64,8 +72,8 @@ verify both containers are running
 ```bash
 podman ps -a
 CONTAINER ID  IMAGE                             COMMAND               CREATED         STATUS                     PORTS                   NAMES
-74ab0bdafa9b  docker.io/prom/prometheus:latest  --config.file=/et...  2 minutes ago   Up 2 minutes ago           0.0.0.0:9090->9090/tcp  prometheus
-49c98ebde137  docker.io/grafana/grafana:latest                        5 seconds ago   Up 6 seconds ago           0.0.0.0:3000->3000/tcp  grafana
+0b33fd4fc322  docker.io/prom/prometheus:latest  --config.file=/et...  15 hours ago  Up 15 hours ago          0.0.0.0:9090->9090/tcp  prometheus-container
+32b91b847014  docker.io/grafana/grafana:latest                        15 hours ago  Up 15 hours ago          0.0.0.0:3000->3000/tcp  grafana-container
 ```
 
 Verify prometheus at http://0.0.0.0:9090/ and grafana at http://0.0.0.0:3000
@@ -80,7 +88,7 @@ http_server_requests_seconds_count ## the total number of requests your applicat
 method_timed_seconds_sum ##
 ```
 
-Add Prometheus to grafana at http://0.0.0.0:3000/datasources/new
+Add Prometheus (`http://prometheus-container:9090`) to grafana at http://0.0.0.0:3000/datasources/new
 
 Articles
 --------
