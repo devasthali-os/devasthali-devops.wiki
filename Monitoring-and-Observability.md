@@ -73,3 +73,15 @@ Run application
 ---
 
 Run Java app that exposes metrics: https://github.com/prayagupa/retailstore-rest and verify metrics at http://0.0.0.0:9090/targets
+
+```
+http_server_requests_seconds_count ## the total number of requests your application received at this endpoint
+method_timed_seconds_sum ##
+```
+
+
+Articles
+--------
+
+- https://www.asserts.ai/blog/monitoring-springboot-applications-with-asserts/
+- https://autsoft.net/defining-custom-metrics-in-a-spring-boot-application-using-micrometer/
