@@ -16,7 +16,8 @@ docker.io/cockroachdb/cockroach                                   latest        
 
 
 ```bash
-podman run -d --net=host --name prometheus -p 9090:9090 -v lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
+## --net=host
+podman run -d --name prometheus -p 9090:9090 -v ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
 ```
 
 ```YAML
@@ -46,7 +47,7 @@ scrape_configs:
     metrics_path: '/actuator/prometheus'
     scrape_interval: 5s
     static_configs:
-    - targets: ['127.0.0.1:8080']
+    - targets: ['localhost:8080']
 ```
 
 Grafana
@@ -56,3 +57,19 @@ Grafana
 podman pull grafana/grafana
 podman run -d --name grafana -p 3000:3000 grafana/grafana
 ```
+
+verify both containers are running
+
+```bash
+podman ps -a
+CONTAINER ID  IMAGE                             COMMAND               CREATED         STATUS                     PORTS                   NAMES
+74ab0bdafa9b  docker.io/prom/prometheus:latest  --config.file=/et...  2 minutes ago   Up 2 minutes ago           0.0.0.0:9090->9090/tcp  prometheus
+49c98ebde137  docker.io/grafana/grafana:latest                        5 seconds ago   Up 6 seconds ago           0.0.0.0:3000->3000/tcp  grafana
+```
+
+Verify prometheus at http://0.0.0.0:9090/ and grafana at http://0.0.0.0:3000
+
+Run application
+---
+
+Run Java app that exposes metrics: https://github.com/prayagupa/retailstore-rest and verify metrics at http://0.0.0.0:9090/targets
