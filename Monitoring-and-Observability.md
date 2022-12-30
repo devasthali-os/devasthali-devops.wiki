@@ -79,6 +79,7 @@ http_server_requests_seconds_count ## the total number of requests your applicat
 method_timed_seconds_sum ##
 ```
 
+Add Prometheus to grafana at http://0.0.0.0:3000/datasources/new
 
 Articles
 --------
