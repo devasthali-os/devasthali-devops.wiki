@@ -19,7 +19,7 @@ docker.io/cockroachdb/cockroach                                   latest        
 ```bash
 ## --net=host
 ## with container network alias
-podman run --rm --name prometheus-container --network grafana-prometheus --network-alias prometheus-container --publish 9090:9090 --volume ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml --detach prom/prometheus
+podman run --rm --name prometheus-container --network grafana-prometheus --network-alias prometheus-network --publish 9090:9090 --volume ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml --detach prom/prometheus
 
 ## alternative
 podman run -d --name prometheus -p 9090:9090 -v ./prometheus/lamatola-prometheus.yaml:/etc/prometheus/prometheus.yml prom/prometheus --config.file=/etc/prometheus/prometheus.yml
@@ -55,13 +55,15 @@ scrape_configs:
     - targets: ['localhost:8080']
 ```
 
+SSH the prometheus `podman exec -it 0b33fd4fc322 sh`.
+
 Grafana
 -------
 
 ```bash
 podman pull grafana/grafana
 ## run with a network
-podman run --rm --name grafana-container --network grafana-prometheus --network-alias grafana-container --publish 3000:3000 --detach grafana/grafana
+podman run --rm --name grafana-container --network grafana-prometheus --network-alias grafana-network --publish 3000:3000 --detach grafana/grafana
 
 ## alternative to run default network
 podman run -d --name grafana -p 3000:3000 grafana/grafana
