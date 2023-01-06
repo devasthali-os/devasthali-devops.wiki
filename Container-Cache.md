@@ -9,5 +9,7 @@ Example:
 ```bash
 FROM gradle:7.3-jdk11 as builder
 
-RUN --mount=type=cache,target=/var/cache/apt --mount=type=cache,target=/var/cache/apt 
+RUN --mount=type=cache,target=/var/cache/apt \
+    --mount=type=cache,target=/var/cache/apt \
+    --mount=type=secret,id=aws,target=/root/.aws/credentials
 ```
