@@ -56,3 +56,8 @@ podman volume inspect forecasting-service_cassandra_data
      }
 ]
 ```
+
+
+```
+podman system df -v --format '{{ .BuildCache | json }}'
+```
