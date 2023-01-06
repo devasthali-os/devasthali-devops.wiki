@@ -14,4 +14,8 @@ RUN --mount=type=cache,target=/var/cache/apt \
     --mount=type=secret,id=aws,target=/root/.aws/credentials
 ```
 
-See: https://stackoverflow.com/a/59022743/432903
+See: 
+- https://docs.docker.com/build/buildkit/#getting-started
+- https://stackoverflow.com/a/59022743/432903
+- https://testdriven.io/blog/faster-ci-builds-with-docker-cache/
+- https://github.com/search?q=mount%3Dtype%3Dcache+gradle+language%3ADockerfile&type=code&l=Dockerfile
