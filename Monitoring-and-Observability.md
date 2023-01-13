@@ -101,3 +101,26 @@ Articles
 - https://www.tutorialworks.com/spring-boot-prometheus-micrometer/
 - https://tomgregory.com/monitoring-a-spring-boot-application-part-2-prometheus/
 - https://github.com/sonus21/monitoring/blob/master/src/main/java/com/gitbub/sonus21/monitoring/profiler/ControllerProfiler.java
+
+
+Query
+-----
+
+
+Metrics example: 
+
+```
+http_server_requests_seconds_count{exception="None",method="POST",outcome="SUCCESS",status="200",uri="/v1/namespace/operation",} 333624.0
+http_server_requests_seconds_sum{exception="None",method="POST",outcome="SUCCESS",status="200",uri="/v1/namespace/operation",} 7652.499224916
+```
+
+Count graph
+------------
+
+```
+http_server_requests_seconds_count{status="200",uri="/v1/namespace/operation"}
+```
+
+```
+http_server_requests_seconds_max{method="POST",status="200", uri="/v1/namespace/operation"}
+```
