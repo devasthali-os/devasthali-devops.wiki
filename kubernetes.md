@@ -4,6 +4,32 @@ kubectl config get-contexts
 kubectl config use-context my-context-name
 ```
 
+k8s control plane components
+----
+![](https://d33wubrfki0l68.cloudfront.net/2475489eaf20163ec0f54ddc1d92aa8d4c87c96b/e7c81/images/docs/components-of-kubernetes.svg)
+
+- system-cluster-critical
+- The API server is a component of the Kubernetes [control plane](https://kubernetes.io/docs/reference/glossary/?all=true#term-control-plane) that exposes the Kubernetes API. The API server is the front end for the Kubernetes control plane.
+
+k8s node components
+--
+- system-node-critical
+- [kube-proxy](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/) maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.
+- https://kubernetes.io/docs/tasks/administer-cluster/coredns/: [CoreDNS](https://coredns.io/) is a flexible, extensible DNS server that can serve as the Kubernetes cluster DNS.
+
+
+```
+kubectl get pods -n kube-system
+NAME                       READY   STATUS    RESTARTS   AGE
+aws-node-8p858             1/1     Running   0          390d
+aws-node-sr8pc             1/1     Running   0          390d
+aws-node-vqd55             1/1     Running   1          427d
+coredns-66cb55d4f4-c9tws   1/1     Running   0          390d
+coredns-66cb55d4f4-p49gt   1/1     Running   0          390d
+kube-proxy-7dgck           1/1     Running   0          427d
+kube-proxy-b6vr8           1/1     Running   0          390d
+kube-proxy-mm72f           1/1     Running   0          390d
+```
 
 SelfLink
 --
