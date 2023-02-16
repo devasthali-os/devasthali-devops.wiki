@@ -42,3 +42,11 @@ The SelfLink field in every Kubernetes object contains a URL representing the gi
 https://www.weave.works/blog/what-you-should-know-about-kubernetes-1-20
 
 https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/
+
+
+Logs
+----
+
+```bash
+kubectl logs lamatola-etl-57d4f65549-9qwtx --all-containers  --namespace dev
+```
