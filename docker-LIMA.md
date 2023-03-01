@@ -7,3 +7,6 @@ limactl start docker-lima.yaml --tty=false
 
 export DOCKER_HOST="unix://$HOME/.lima/docker.sock"
 ```
+
+also see
+https://github.com/abiosoft/colima
