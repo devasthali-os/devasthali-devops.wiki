@@ -1,8 +1,21 @@
-[Container cache](https://docs.docker.com/build/cache/)
+[Optimizing builds with cache management](https://docs.docker.com/build/cache/)
 ----------------
 
 - Once a layer changes, then all downstream layers need to be rebuilt as well. 
 Even if they wouldn’t build anything differently, they still need to re-run.
+Ex, 
+```bash
+FROM openjdk:latest
+
+COPY . java_context/
+WORKDIR java_context
+RUN ./gradlew build
+
+EXPOSE 8080
+EXPOSE 9090
+
+CMD ["java", "-jar", "/java_context/build/libs/retailstore.jar"]
+```
 - Because a change causes a rebuild for steps that follow, try to make expensive steps appear near the beginning of the `Dockerfile`. 
 - Keep layers small, Don’t include unnecessary files: Running a command like `COPY . /src_context` will COPY your entire [build context](https://docs.docker.com/build/building/context/) into the image. If you’ve got `logs`, package manager artifacts, or even previous build results in your current directory, those will also be copied over.
 - create a [.dockerignore file](https://docs.docker.com/engine/reference/builder/#dockerignore-file), and use that to specify which files and directories to exclude from the build context.
