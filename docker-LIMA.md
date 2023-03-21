@@ -17,10 +17,12 @@ using docker lima
 
 ```bash
 docker context create lima-docker-lima --docker "host=unix://$HOME/.lima/docker-lima/sock/docker.sock"
-lima-docker-lima
-Successfully created context "lima-docker-lima"
-
 docker context use lima-docker-lima
-lima-docker-lima
-Current context is now "lima-docker-lima"
+```
+
+
+```
+$ limactl  list
+NAME           STATUS     SSH                VMTYPE    ARCH      CPUS    MEMORY    DISK      DIR
+docker-lima    Running    127.0.0.1:62426    qemu      x86_64    4       4GiB      100GiB    ~/.lima/docker-lima
 ```
