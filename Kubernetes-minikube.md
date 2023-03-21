@@ -187,3 +187,35 @@ eval $(minikube docker-env)
 docker build -t rest-server:v1 .
 #docker run -it --rm -p 9090:8080 rest-server:v1
 ```
+
+
+stop cluster
+
+```
+minikube stop
+✋  Stopping "minikube" in hyperkit ...
+🛑  "minikube" stopped.
+```
+
+debugging
+---------
+
+```bash
+kubectl get nodes
+No resources found.
+
+λ kubectl get events
+LAST SEEN   TYPE      REASON                       KIND         MESSAGE
+24s         Warning   FailedScheduling             Pod          no nodes available to schedule pods
+21m         Normal    SuccessfulCreate             ReplicaSet   Created pod: rest-server-7b4bf5bcf-lrnnl
+21m         Normal    EnsuringLoadBalancer         Service      Ensuring load balancer
+21m         Warning   UnAvailableLoadBalancer      Service      There are no available nodes for LoadBalancer service default/rest-server
+22m         Warning   CreatingLoadBalancerFailed   Service      Error creating load balancer (will retry): failed to ensure load balancer for service default/rest-server: AccessDenied: User: arn:aws:sts::???:assumed-role/???-dev-role/??? is not authorized to perform: ec2:DescribeAccountAttributes
+            status code: 403, request id: c3e2c253-a5f1-11e9-9119-8b95ed7811a7
+22m         Warning   CreatingLoadBalancerFailed   Service   Error creating load balancer (will retry): failed to ensure load balancer for service default/rest-server: AccessDenied: User: arn:aws:sts::??:assumed-role/???-dev-role/??? is not authorized to perform: ec2:DescribeAccountAttributes
+            status code: 403, request id: c7326293-a5f1-11e9-bac1-03384bbdb957
+21m         Normal    EnsuredLoadBalancer   Service      Ensured load balancer
+21m         Normal    ScalingReplicaSet     Deployment   Scaled up replica set rest-server-7b4bf5bcf to 1
+```
+
+
