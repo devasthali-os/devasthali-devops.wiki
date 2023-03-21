@@ -216,6 +216,10 @@ LAST SEEN   TYPE      REASON                       KIND         MESSAGE
             status code: 403, request id: c7326293-a5f1-11e9-bac1-03384bbdb957
 21m         Normal    EnsuredLoadBalancer   Service      Ensured load balancer
 21m         Normal    ScalingReplicaSet     Deployment   Scaled up replica set rest-server-7b4bf5bcf to 1
+
+
+
+kubectl describe pod rest-server-7b4bf5bcf-lrnnl
 ```
 
 
