@@ -22,3 +22,10 @@ podman run -it --network host retailstore-rest
 ```bash
 RUN sed -i -e 's/https:/http:/' /etc/apk/repositories
 ```
+
+Prune dangling images
+
+----
+```
+docker image prune
+```
