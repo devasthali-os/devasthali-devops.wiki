@@ -1,11 +1,15 @@
 outgoing connections
 ---------------------
 
-
 http://linuxinterviewquetions.blogspot.com/
 
-IP Routing table
----------------
+Router and IP Routing table
+---------------------------
+- https://www.geeksforgeeks.org/routing-tables-in-computer-network/
+- A Router is a networking device that forwards data packets between computer network.
+- A router operates on layer 3 and layer 4 of the OSI model.
+- A routing table is a set of rules, often viewed in table format, that is used to determine where data packets traveling over an Internet Protocol (IP) network will be directed. 
+- All IP-enabled devices, including routers and switches, use routing tables. 
 
 on linuxkit 
 
@@ -87,9 +91,6 @@ TRENDnet4366              8346838d-e466-418e-953f-55ffbd2655cf   802-11-wireless
 NETROUTE                  4ff2ac33-8d17-464d-9b02-71a70fb064cd   802-11-wireless   Sat 10 Aug 2013 04:35:56 AM CDT   
 ```
 
-gnome system monitor
------------
-$ gnome-system-monitor
 
 [Unix/ MacOS](https://blog.tinned-software.net/show-network-routes-on-macosx/)
 -------
@@ -122,7 +123,14 @@ default                                 link#10                         UGCS    
 2001:4860:4860::8888                    link#10                         UGHWIi        utun0
 ```
 
-[default gateway](http://stackoverflow.com/a/17636732/432903)
+[Default Gateway](http://stackoverflow.com/a/17636732/432903)
+-----
+
+- https://www.geeksforgeeks.org/introduction-of-gateways/
+- A gateway is a piece of [networking hardware](https://en.wikipedia.org/wiki/Networking_hardware) or software used in [telecommunications networks](https://en.wikipedia.org/wiki/Telecommunications_network) that allows data to flow from one discrete network to another.
+- A gateway operates upto layer 5 of the OSI model.
+- https://www.cisco.com/c/en/us/products/routers/what-is-a-network-gateway.html
+- A gateway connects networks, while a router typically delivers data within a network.
 
 ```bash
 $ netstat -rn | grep 'default'
