@@ -5,6 +5,7 @@ Install LIMA
 - Also see https://github.com/abiosoft/colima
 
 ```bash
+brew install lima
 
 ## @see https://github.com/lima-vm/lima/tree/master/examples
 ## @see https://blog.carlosnunez.me/post/docker-desktop-alternative-for-mac/
@@ -23,7 +24,7 @@ Install docker
 ---
 
 ```bash
-brew install lima docker
+brew install docker
 export DOCKER_HOST="unix://$HOME/.lima/docker.sock"
 docker context create lima-docker-lima --docker "host=unix://$HOME/.lima/docker-lima/sock/docker.sock"
 docker context use lima-docker-lima
