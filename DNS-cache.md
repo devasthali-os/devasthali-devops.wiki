@@ -7,6 +7,8 @@ you can reach that website using Chrome DNS cache.
 - However, **when a website changes its DNS entry** or due to some other faulty network condition, 
 you need to flush out the DNS cache to reach to correct IP address on the Internet.
 
+On MicroSoft Edge, [edge://net-internals/?#dns](edge://net-internals/?#dns)
+
 ![](https://raw.githubusercontent.com/lamatola-os/lamatola-devops/master/dns_cache_example.png)
 
 ```bash
@@ -64,3 +66,5 @@ sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder
 
 ## nslookup amazon.com IPs might change after flush unless the server hosts are always good, remain the same
 ```
+
+- Browser also needs a restart.
