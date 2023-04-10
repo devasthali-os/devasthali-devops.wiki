@@ -118,3 +118,35 @@ download folder recursively,
 ```bash
 wget -r --user=prayagupd --password='/aGBLB8HTPx8c' --no-parent http://dw.com/repos/dwproject/k2c/docs/requirements/
 ```
+
+
+bash script
+---------------
+
+vbox version check, 
+
+```
+#!/bin/bash                                                                                            
+                                                                                                       
+min=4.3                                                                                                
+#current=`echo $(grails --version | head -n 2 | awk '{print $NF}' | cut -c 1-3)`                                                                                                
+currentvbox=`echo $(virtualbox --help | head -n 1 | awk '{print $NF}' | cut -c 1-3)`                   
+if [ 1 -eq `echo "${currentvbox} < ${min}" | bc` ]                                                     
+then                                                                                                   
+    echo "You have older version of virtualbox 4.2."                                                   
+else                                                                                                   
+    echo "Great to go"                                                                                 
+fi 
+```
+
+
+phantomjs
+
+```
+nc -z localhost 4004 < /dev/null
+ 
+if [ $? != 0 ]; then
+ps aux | awk -v pat="/opt/phantomjs191/bin/phantomjs" '$0 ~ pat {print $2}' | xargs --no-run-if-empty kill -9
+/opt/phantomjs191/bin/phantomjs /opt/phantomjs191/bin/highcharts-convert.js -host 127.0.0.1 -port 4004
+fi
+```
