@@ -150,3 +150,21 @@ ps aux | awk -v pat="/opt/phantomjs191/bin/phantomjs" '$0 ~ pat {print $2}' | xa
 /opt/phantomjs191/bin/phantomjs /opt/phantomjs191/bin/highcharts-convert.js -host 127.0.0.1 -port 4004
 fi
 ```
+
+
+```
+launchctl list
+PID	Status	Label
+-	0	com.apple.SafariHistoryServiceAgent
+60883	0	com.apple.progressd
+73032	0	com.apple.cloudphotod
+92914	0	com.microsoft.wdav.tray
+835	0	com.apple.Finder
+747	0	com.apple.homed
+980	0	com.apple.SafeEjectGPUAgent
+-	0	com.apple.quicklook
+-	0	com.apple.parentalcontrols.check
+753	0	com.apple.mediaremoteagent
+735	0	com.apple.FontWorker
+10403	0	com.nexthink.collector.nxtray
+```
