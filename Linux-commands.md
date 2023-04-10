@@ -1,0 +1,120 @@
+[1] nullify a file
+----------------------
+
+```
+prayag@Prayag:~/workspace_eccounthg$ cat /dev/null >| .metadata/.plugins/org.eclipse.wst.server.core/tmp0/logs/eccount.log
+```
+
+[2] ssh
+-------
+
+```
+$ ssh eccount@eccount.com.np -p21
+```
+
+[3] [L2 Cache size to be used by hibernate Level-2 cache](http://superuser.com/a/203481/107419)
+----------------------------------------------------------------------------------------------------
+
+```
+prayag@prayag:~/hacker_/draobkcalb$ cat /sys/devices/system/cpu/cpu0/cache/index2/size 
+2048K
+```
+
+OR [in debian](http://unix.stackexchange.com/a/27838/17781)
+
+```
+prayag@prayag:~/hacker_/draobkcalb$ lscpu 
+Architecture:          i686
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                2
+On-line CPU(s) list:   0,1
+Thread(s) per core:    1
+Core(s) per socket:    2
+Socket(s):             1
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 15
+Stepping:              11
+CPU MHz:               1200.000
+BogoMIPS:              5199.95
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              2048K
+
+
+OR
+
+prayag@prayag:~/hacker_/draobkcalb$ sudo dmidecode -t cache
+[sudo] password for prayag: 
+# dmidecode 2.11
+SMBIOS 2.5 present.
+
+Handle 0x000A, DMI type 7, 19 bytes
+Cache Information
+	Socket Designation: Internal Cache
+	Configuration: Enabled, Not Socketed, Level 1
+	Operational Mode: Write Back
+	Location: Internal
+	Installed Size: 32 kB
+	Maximum Size: 32 kB
+	Supported SRAM Types:
+		Synchronous
+	Installed SRAM Type: Synchronous
+	Speed: Unknown
+	Error Correction Type: Unknown
+	System Type: Unknown
+	Associativity: Unknown
+
+Handle 0x000B, DMI type 7, 19 bytes
+Cache Information
+	Socket Designation: External Cache
+	Configuration: Enabled, Not Socketed, Level 2
+	Operational Mode: Write Back
+	Location: External
+	Installed Size: 2048 kB
+	Maximum Size: 2048 kB
+	Supported SRAM Types:
+		Synchronous
+	Installed SRAM Type: Synchronous
+	Speed: Unknown
+	Error Correction Type: Unknown
+	System Type: Unknown
+	Associativity: Unknown
+```
+
+secure copy to remote server
+--------------------------------
+
+```
+$ scp /home/prayagupd/.ssh/git_rsa.pub  hduser@192.168.1.168:~/
+
+## copy from VirtualBox to host machine
+$ scp ~/bin/storm/ prayagupd@192.168.1.2:vboxshared/
+```
+
+
+gunzip
+-------------
+
+```bash
+gunzip < ideaIU-13.tar.gz | tar xvf -
+```
+
+
+Code refactoring using [:DirDiff](https://github.com/vim-scripts/DirDiff.vim)
+---------------------------
+
+```
+:DirDiff TestPlugin1/src/java/com/zazzercode/feature1/elasticsearch/rest/action/support  TestPlugin2/src/java/com/zazzercode/das/elasticsearch/rest/action/support
+
+```
+
+[wget](http://stackoverflow.com/a/19695143/432903)
+-----------
+
+download folder recursively, 
+
+```bash
+wget -r --user=prayagupd --password='/aGBLB8HTPx8c' --no-parent http://dw.com/repos/dwproject/k2c/docs/requirements/
+```
