@@ -1,9 +1,4 @@
-outgoing connections
----------------------
-
-http://linuxinterviewquetions.blogspot.com/
-
-Router and IP Routing table
+1.. Router and IP Routing table
 ---------------------------
 - https://www.geeksforgeeks.org/routing-tables-in-computer-network/
 - A Router is a networking device that forwards data packets between computer network.
@@ -123,11 +118,11 @@ default                                 link#10                         UGCS    
 2001:4860:4860::8888                    link#10                         UGHWIi        utun0
 ```
 
-[Default Gateway](http://stackoverflow.com/a/17636732/432903)
+2.. [Default Gateway](http://stackoverflow.com/a/17636732/432903) vs Router (intra-network gateway)
 -----
 
 - https://www.geeksforgeeks.org/introduction-of-gateways/
-- A gateway is a piece of [networking hardware](https://en.wikipedia.org/wiki/Networking_hardware) or software used in [telecommunications networks](https://en.wikipedia.org/wiki/Telecommunications_network) that allows data to flow from one discrete network to another.
+- A default gateway is a piece of [networking hardware](https://en.wikipedia.org/wiki/Networking_hardware) or software used in [telecommunications networks](https://en.wikipedia.org/wiki/Telecommunications_network) that allows data to flow from one discrete network to another.
 - A gateway operates upto layer 5 of the OSI model.
 - https://www.cisco.com/c/en/us/products/routers/what-is-a-network-gateway.html
 - A gateway connects networks, while a router typically delivers data within a network.
@@ -175,7 +170,7 @@ ubuntu.archive.com.	300	IN	A	69.172.201.153
 
 ```
 
-[trace dns path](https://www.cyberciti.biz/faq/linux-unix-dig-command-examples-usage-syntax/)
+[trace DNS path](https://www.cyberciti.biz/faq/linux-unix-dig-command-examples-usage-syntax/)
 -----------------
 
 ```bash
@@ -202,7 +197,7 @@ $ dig +trace ubuntu.archive.com
 
 
 
-Network Tracing 
+3.. Network Tracing 
 ---------------
 
 
@@ -276,7 +271,10 @@ default            10.27.253.41       UGSc           28        0     en0
 ```
 
 
-outgoing connections
+4.. Outgoing connections
+---------------------
+
+- http://linuxinterviewquetions.blogspot.com/
 
 ```bash
 [ec2-user@ip-10-0-0-129 ~]$ netstat -nputw
@@ -289,7 +287,7 @@ tcp        0      0 11.1.1.31:50216            51.66.666.66:443            TIME_
 tcp        0      0 11.1.1.31:22               196.22.133.666:60808        ESTABLISHED -   
 ```
 
-nmap
+nmap: n(etwork) exploration tool and security / port scanner
 ----
 
 ```bash
