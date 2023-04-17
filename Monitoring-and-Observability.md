@@ -2,8 +2,9 @@ Prometheus
 -------------
 
 ```bash
-podman network create grafana-prometheus
-podman pull prom/prometheus
+docker network create grafana-prometheus
+docker pull prom/prometheus
+docker pull graphiteapp/graphite-statsd
 ```
 
 ```bash
