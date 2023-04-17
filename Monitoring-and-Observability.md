@@ -1,10 +1,15 @@
+Graphite
+---------
+```bash
+docker pull graphiteapp/graphite-statsd
+```
+
 Prometheus
 -------------
 
 ```bash
 docker network create grafana-prometheus
 docker pull prom/prometheus
-docker pull graphiteapp/graphite-statsd
 ```
 
 ```bash
