@@ -30,3 +30,55 @@ run on HOST network
 ```bash
 docker run -it --net=host --cpus=1 --memory=768m ads
 ```
+
+See bridge network containers
+---
+
+```
+docker network inspect bridge             
+[
+    {
+        "Name": "bridge",
+        "Id": "99d905af9dbb7918791a6c5df123da898d7537749a18bd396c83e730335b14db",
+        "Created": "2023-04-24T22:41:08.399684367Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.17.0.0/16",
+                    "Gateway": "172.17.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {
+            "9b30257109a0cfdb158aa5cea99dd384066bb2274af014c920f1aa9a8e42bfe8": {
+                "Name": "graphite",
+                "EndpointID": "d92de2377f976094b0b0fd5d06a0aab26a42dfa383d7e03595b01b9e9def2275",
+                "MacAddress": "02:42:ac:11:00:02",
+                "IPv4Address": "172.17.0.2/16",
+                "IPv6Address": ""
+            }
+        },
+        "Options": {
+            "com.docker.network.bridge.default_bridge": "true",
+            "com.docker.network.bridge.enable_icc": "true",
+            "com.docker.network.bridge.enable_ip_masquerade": "true",
+            "com.docker.network.bridge.host_binding_ipv4": "0.0.0.0",
+            "com.docker.network.bridge.name": "docker0",
+            "com.docker.network.driver.mtu": "1500"
+        },
+        "Labels": {}
+    }
+]
+```
