@@ -23,3 +23,10 @@ podman inspect ffeefc3dcd8e | grep tcp
                     "3000/tcp": {},
                     "3002/tcp": {}
 ```
+
+run on HOST network
+---
+
+```bash
+docker run -it --net=host --cpus=1 --memory=768m ads
+```
