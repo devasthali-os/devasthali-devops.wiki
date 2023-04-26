@@ -1,3 +1,6 @@
+https://docs.docker.com/network/
+- bridge
+- host 
 
 - https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/assembly_setting-container-network-modes_building-running-and-managing-containers
 
