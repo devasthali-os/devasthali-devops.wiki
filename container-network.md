@@ -85,3 +85,10 @@ docker network inspect bridge
     }
 ]
 ```
+
+- Bridge network subnet:
+
+```bash
+$ docker network inspect bridge | grep Sub
+                    "Subnet": "172.17.0.0/16",
+```
