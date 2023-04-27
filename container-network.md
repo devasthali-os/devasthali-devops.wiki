@@ -1,5 +1,7 @@
-https://docs.docker.com/network/
-- bridge
+Networks: https://docs.docker.com/network/
+---
+
+- bridge: https://docs.docker.com/network/bridge/
 - host 
 
 - https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/9/html/building_running_and_managing_containers/assembly_setting-container-network-modes_building-running-and-managing-containers
@@ -34,8 +36,11 @@ run on HOST network
 docker run -it --net=host --cpus=1 --memory=768m ads
 ```
 
-See bridge network containers
+bridge network
 ---
+
+- https://github.com/docker/for-mac/issues/218
+- https://stackoverflow.com/a/52885161/432903
 
 ```
 docker network inspect bridge             
@@ -87,8 +92,54 @@ docker network inspect bridge
 ```
 
 - Bridge network subnet:
+Docker uses the default 172.17.0.0/16 subnet for container networking.
 
 ```bash
 $ docker network inspect bridge | grep Sub
                     "Subnet": "172.17.0.0/16",
+```
+
+https://docs.docker.com/engine/reference/commandline/network_create/
+
+```bash
+$ docker network create lamatola-net --driver=bridge --subnet 11.11.0.0/24
+87bbbe792b348a8b237e89b6654ff7642f37dc3b457a83f1208ff1d7ae8834b9
+
+$ docker network ls
+NETWORK ID     NAME                            DRIVER    SCOPE
+e440ad34b953   bridge                          bridge    local
+50264a2e2b95   host                            host      local
+87bbbe792b34   lamatola-net                    bridge    local
+9fdc88938c6c   none   
+
+docker inspect lamatola-net
+[
+    {
+        "Name": "lamatola-net",
+        "Id": "87bbbe792b348a8b237e89b6654ff7642f37dc3b457a83f1208ff1d7ae8834b9",
+        "Created": "2023-04-27T22:13:44.392724279Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "11.11.0.0/24"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Containers": {},
+        "Options": {},
+        "Labels": {}
+    }
+]
 ```
