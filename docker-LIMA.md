@@ -25,6 +25,12 @@ Install docker
 
 ```bash
 brew install docker
+brew install docker-compose
+
+## you might need to overwrite existing version
+brew link --overwrite docker
+brew link --overwrite docker-compose
+
 export DOCKER_HOST="unix://$HOME/.lima/docker.sock"
 docker context create lima-docker-lima --docker "host=unix://$HOME/.lima/docker-lima/sock/docker.sock"
 docker context use lima-docker-lima
