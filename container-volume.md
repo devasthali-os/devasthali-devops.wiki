@@ -61,3 +61,12 @@ podman volume inspect forecasting-service_cassandra_data
 ```
 podman system df -v --format '{{ .BuildCache | json }}'
 ```
+
+
+Remove volumes
+--
+
+```bash
+docker volume rm $(docker volume ls -q --filter dangling=true)
+
+```
