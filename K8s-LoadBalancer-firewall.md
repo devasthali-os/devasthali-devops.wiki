@@ -1,4 +1,8 @@
-LB
+ALB
+---
+- https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html
+
+CLB
 --
 
 - https://kubernetes-sigs.github.io/aws-load-balancer-controller/v2.2/guide/service/annotations/#lb-source-ranges
