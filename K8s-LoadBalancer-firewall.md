@@ -57,3 +57,8 @@ spec:
       port: 80
       targetPort: http
 ```
+
+Per pod
+------
+
+- https://aws.github.io/aws-eks-best-practices/networking/sgpp/
