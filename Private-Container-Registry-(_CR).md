@@ -45,15 +45,17 @@ export ACCOUNT_ID_PROD=12345678
 
 export SERVICE_REPO=retailstore-rest
 export LOCAL_SERVICE_VERSION=latest
-export REMOTE_SERVICE_VERSION_DEV=1.0.81
+export REMOTE_SERVICE_VERSION_DEV=1.0.90-DEV
 export REMOTE_SERVICE_VERSION_PROD=1.0.81
 
-docker build -t ${SERVICE_REPO}:${LOCAL_SERVICE_VERSION} .
-docker tag ${SERVICE_REPO}:${LOCAL_SERVICE_VERSION} ${ACCOUNT_ID_PROD}.dkr.ecr.us-east-1.amazonaws.com/${SERVICE_REPO}:${REMOTE_SERVICE_VERSION_PROD}
+docker build -t ${SERVICE_REPO}:${LOCAL_SERVICE_VERSION_DEV} .
+docker tag ${SERVICE_REPO}:${LOCAL_SERVICE_VERSION_DEV} ${ACCOUNT_ID_DEV}.dkr.ecr.us-east-1.amazonaws.com/${SERVICE_REPO}:${REMOTE_SERVICE_VERSION_DEV}
+
 ```
 
 ```bash
-aws ecr get-login-password --region us-east-1 --profile ${PROFILE_PROD} | docker login --username AWS --password-stdin ${ACCOUNT_ID_PROD}.dkr.ecr.us-east-1.amazonaws.com
+aws ecr get-login-password --region us-east-1 --profile ${PROFILE_DEV} | docker login --username AWS --password-stdin ${ACCOUNT_ID_DEV}.dkr.ecr.us-east-1.amazonaws.com
 
-docker push ${ACCOUNT_ID_PROD}.dkr.ecr.us-east-1.amazonaws.com/${SERVICE_REPO}:${REMOTE_SERVICE_VERSION_PROD}
+docker push ${ACCOUNT_ID_DEV}.dkr.ecr.us-east-1.amazonaws.com/${SERVICE_REPO}:${REMOTE_SERVICE_VERSION_DEV}
+
 ```
