@@ -126,6 +126,8 @@ Count graph
 
 ```
 http_server_requests_seconds_count{status="200",uri="/v1/namespace/operation"}
+sum by(service) (rate(retailstore_error_4xx_total[1m]))
+sum by(quantile) (retailstore_latency_summary)
 ```
 
 ```
