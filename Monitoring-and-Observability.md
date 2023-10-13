@@ -109,12 +109,17 @@ Articles
 - https://tomgregory.com/monitoring-a-spring-boot-application-part-2-prometheus/
 - https://github.com/sonus21/monitoring/blob/master/src/main/java/com/gitbub/sonus21/monitoring/profiler/ControllerProfiler.java
 
+the-anatomy-of-a-promql-query
+----
+- https://promlabs.com/blog/2020/06/18/the-anatomy-of-a-promql-query/
+- https://satyanash.net/software/2021/01/04/understanding-prometheus-range-vectors.html
 
 Query
 -----
 
 
-Metrics example: 
+Instant Metrics example: 
+Instant vector = (Given timestamp -> value)
 
 ```
 http_server_requests_seconds_count{exception="None",method="POST",outcome="SUCCESS",status="200",uri="/v1/namespace/operation",} 333624.0
@@ -124,8 +129,12 @@ http_server_requests_seconds_sum{exception="None",method="POST",outcome="SUCCESS
 Count graph
 ------------
 
-```
+```prometheus
 http_server_requests_seconds_count{status="200",uri="/v1/namespace/operation"}
+
+## Range vector [given timestamp -> multiple values]
+## read https://satyanash.net/software/2021/01/04/understanding-prometheus-range-vectors.html
+
 sum by(service) (rate(retailstore_error_4xx_total[1m]))
 sum by(quantile) (retailstore_latency_summary)
 ```
