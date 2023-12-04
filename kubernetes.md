@@ -90,6 +90,8 @@ vpcresources.k8s.aws/v1alpha1
 vpcresources.k8s.aws/v1beta1
 ```
 
+Solution: Upgrade v1.21.14-eks-4f4795d to v1.24
+
 Logs
 ----
 
