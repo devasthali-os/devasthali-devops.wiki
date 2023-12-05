@@ -17,6 +17,11 @@ k8s node components
 - [kube-proxy](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/) maintains network rules on nodes. These network rules allow network communication to your Pods from network sessions inside or outside of your cluster.
 - https://kubernetes.io/docs/tasks/administer-cluster/coredns/: [CoreDNS](https://coredns.io/) is a flexible, extensible DNS server that can serve as the Kubernetes cluster DNS.
 
+- SSH into nodes: https://github.com/luksa/kubectl-plugins/tree/master
+
+```
+
+```
 
 ```
 kubectl get pods -n kube-system
