@@ -136,6 +136,16 @@ http_server_requests_seconds_count{status="200",uri="/v1/namespace/operation"}
 ## read https://satyanash.net/software/2021/01/04/understanding-prometheus-range-vectors.html
 
 sum by(service) (rate(retailstore_error_4xx_total[1m]))
+```
+
+Distribution summary graphs
+----
+
+```promql
+## show particular quantile grouped by all containers
+retailstore_latency_summary{quantile="0.95"}
+
+## show all quantiles grouped by all containers
 sum by(quantile) (retailstore_latency_summary)
 ```
 
